@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyBook - Panduan Ferry</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Ferry Guide Modal Styles */
+        body {
+            background-color: rgba(0, 0, 0, 0.8); /* Overlay effect */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        .ferry-guide-modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .ferry-guide-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .ferry-guide-modal-content h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+        }
+        .ferry-guide-modal-content h4 {
+            color: #333;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .ferry-guide-modal-content ol, .ferry-guide-modal-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .ferry-guide-modal-content p {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="ferry-guide-modal-content">
+        <span class="ferry-guide-modal-close" onclick="window.close()">&times;</span>
+        <h3>Panduan Pemesanan & Prosedur Ferry</h3>
+        <p>Selamat datang di panduan pemesanan ferry EasyBook. Ikuti langkah-langkah mudah di bawah ini untuk perjalanan yang lancar!</p>
+
+        <h4>1. Cara Memesan Tiket Ferry</h4>
+        <ol>
+            <li>Pilih "Ferry" di tab pemesanan utama.</li>
+            <li>Pilih **Pelabuhan Asal** Anda dari daftar yang tersedia. Sistem akan otomatis menampilkan pilihan **Pelabuhan Tujuan** yang valid.</li>
+            <li>Pilih **Tanggal Keberangkatan** dan **Jumlah Penumpang**.</li>
+            <li>Klik "Cari Ferry" untuk melihat jadwal dan harga yang tersedia.</li>
+            <li>Pilih jadwal yang sesuai, lalu ikuti langkah pembayaran hingga konfirmasi.</li>
+        </ol>
+
+        <h4>2. Prosedur Keberangkatan & Naik Ferry</h4>
+        <ul>
+            <li><strong>Waktu Kedatangan:</strong> Disarankan tiba di pelabuhan setidaknya 1-2 jam sebelum jadwal keberangkatan.</li>
+            <li><strong>Dokumen Penting:</strong> Siapkan KTP/Paspor dan bukti *e-ticket* Anda (cetak atau digital).</li>
+            <li><strong>Proses Check-in:</strong> Ikuti petunjuk petugas pelabuhan untuk proses *check-in* dan *boarding*.</li>
+            <li><strong>Barang Bawaan:</strong> Perhatikan batasan ukuran dan berat bagasi sesuai kebijakan operator ferry.</li>
+        </ul>
+
+        <h4>3. Pertanyaan Sering Diajukan (FAQ)</h4>
+        <ul>
+            <li><strong>Bisakah saya mengubah jadwal tiket ferry?</strong><br>Kebijakan perubahan jadwal tergantung pada operator dan jenis tiket. Silakan cek detail tiket Anda atau hubungi layanan pelanggan.</li>
+            <li><strong>Bagaimana jika ferry tertunda atau dibatalkan?</strong><br>EasyBook akan memberikan informasi terbaru dan membantu Anda dengan opsi penjadwalan ulang atau *refund* sesuai kebijakan operator.</li>
+            <li><strong>Apakah ada fasilitas di dalam ferry?</strong><br>Fasilitas bervariasi tergantung operator dan jenis kapal. Informasi fasilitas biasanya tersedia di halaman detail tiket.</li>
+        </ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyBook - Metode Pembayaran</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific styles for booking/payment pages */
+        .payment-method-page, .payment-status-section { /* Tambahkan .payment-status-section di sini */
+            background: #f8f9fa; /* Latar belakang abu-abu muda */
+            padding: 4rem 0; /* Padding atas bawah */
+            min-height: calc(100vh - 70px - 100px); /* Min height for content below header and above footer */
+        }
+        .booking-summary-card, .payment-methods-card {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        .card-header h3 {
+            margin: 0;
+            color: #2a5298;
+            font-size: 1.3rem;
+        }
+        .price-details-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .price-details-summary span:first-child {
+            font-weight: 500;
+        }
+        .price-details-summary span:last-child {
+            font-weight: bold;
+            color: #333;
+        }
+        .total-price {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 1rem;
+            border-top: 1px dashed #eee;
+            padding-top: 1rem;
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .payment-option:hover, .payment-option.selected {
+            border-color: #2a5298;
+            background-color: #eef3f9;
+        }
+        .payment-option input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .payment-option label {
+            flex-grow: 1;
+            cursor: pointer;
+            font-weight: bold;
+            color: #333;
+        }
+        .payment-option img {
+            height: 25px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .payment-option .payment-logos {
+            display: flex;
+            gap: 5px;
+            margin-left: 10px;
+        }
+        .payment-option .payment-logos img {
+            height: 20px;
+            width: auto;
+        }
+        .payment-button-section {
+            text-align: right;
+            margin-top: 2rem;
+            display: flex; /* Untuk tombol sejajar */
+            justify-content: flex-end; /* Dorong tombol ke kanan */
+            gap: 1rem; /* Spasi antar tombol */
+        }
+        .payment-button-section .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .payment-button-section .btn-primary { /* Tombol "Saya Sudah Bayar!" */
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%); /* Warna hijau */
+            color: white;
+        }
+        .payment-button-section .btn-secondary { /* Tombol "Lanjutkan Pembayaran" */
+            background: linear-gradient(135deg, #FF9800 0%, #FFC107 100%); /* Warna oranye */
+            color: #333;
+        }
+        .payment-button-section .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Payment Status Section Styles (dipindahkan dari payment_status.html) */
+        .payment-status-section {
+            display: none; /* Hidden by default, shown by JS */
+            text-align: center;
+            max-width: 800px; /* Lebarkan sedikit */
+            margin: 0 auto; /* Tengah */
+            background: #fff; /* Latar belakang putih */
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 3rem; /* Padding internal */
+        }
+        .payment-status-content {
+            padding: 0; /* Hapus padding yang tumpang tindih */
+        }
+        .payment-status-content .status-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .payment-status-content .status-icon.success {
+            color: #4CAF50;
+        }
+        .payment-status-content .status-icon.failed {
+            color: #f44336;
+        }
+        .payment-status-content h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        .payment-status-content p {
+            color: #555;
+            margin-bottom: 2rem;
+        }
+        .payment-status-content .btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            margin: 0 0.5rem;
+        }
+        /* Perbaikan Warna Tombol Lihat E-ticket */
+        #view-eticket-btn {
+            background-color: #2a5298;
+            color: white;
+            border: 1px solid #2a5298;
+            display: none; /* Tetap sembunyikan secara default, JS akan menampilkannya */
+        }
+        #view-eticket-btn:hover {
+            background-color: #1e3c72;
+            border-color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane"></i> EasyBook
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html#home">Beranda</a></li>
+                    <li><a href="index.html#services">Layanan</a></li>
+                    <li><a href="index.html#features">Tentang</a></li>
+                    <li><a href="index.html#footer">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="#" class="btn btn-secondary" onclick="showLogin()">Masuk</a>
+                <a href="#" class="btn btn-primary" onclick="showRegister()">Daftar</a>
+                <button onclick="window.open('index.html#tutorialOverlay', '_blank')" class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Bantuan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="payment-method-page" id="paymentMethodPage">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bagaimana Anda Ingin Membayar?</h2>
+                <p>Pilih metode pembayaran pilihan Anda.</p>
+            </div>
+            <div class="main-content-grid" id="paymentMethodContent"> <div class="left-column">
+                    <div class="payment-methods-card">
+                        <div class="card-header">
+                            <h3>Selesaikan Pembayaran dalam <span id="payment-timer" style="font-weight: bold; color: #f44336; font-size: 1.2em;">01:00</span></h3>
+                        </div>
+                        <form id="payment-options-form">
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="virtual_account_bca" data-provider="BCA">
+                                <label>BCA Virtual Account</label>
+                                <img src="assets/icons/bca-logo.png" alt="BCA Logo">
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="virtual_account_mandiri" data-provider="Mandiri">
+                                <label>Mandiri Virtual Account</label>
+                                <img src="assets/icons/mandiri-logo.png" alt="Mandiri Logo">
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="credit_card">
+                                <label>Credit/Debit Card</label>
+                                <div class="payment-logos">
+                                    <img src="assets/icons/visa-logo.png" alt="Visa">
+                                    <img src="assets/icons/mastercard-logo.png" alt="MasterCard">
+                                    <img src="assets/icons/jcb-logo.png" alt="JCB">
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="e_wallet_ovo" data-provider="OVO">
+                                <label>E-Wallet OVO</label>
+                                <img src="assets/icons/ovo-logo.png" alt="OVO Logo">
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="e_wallet_gopay" data-provider="GoPay">
+                                <label>E-Wallet GoPay</label>
+                                <img src="assets/icons/gopay-logo.png" alt="GoPay Logo">
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment_method" value="convenience_store" data-provider="Indomaret">
+                                <label>Convenience Store (Indomaret)</label>
+                                <img src="assets/icons/indomaret-logo.png" alt="Indomaret Logo">
+                            </label>
+                        </form>
+                    </div>
+                </div>
+                <div class="right-column">
+                     <div class="booking-summary-card">
+                        <div class="card-header">
+                            <h3 id="payment-summary-trip-title">Ringkasan Perjalanan</h3>
+                        </div>
+                        <div id="payment-summary-trip-details">
+                            </div>
+                        <div class="price-details-card">
+                            <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+                                <h3>Rincian Harga</h3>
+                            </div>
+                            <div id="payment-price-breakdown">
+                                </div>
+                            <div class="total-price">
+                                Total: <span id="payment-final-total-price">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-button-section" id="paymentMethodButtons"> <button class="btn btn-secondary" onclick="showNotification('Mohon lakukan pembayaran sesuai instruksi pada halaman selanjutnya atau email Anda. Timer tetap berjalan.', 'info');">Lanjutkan Pembayaran</button>
+                <button class="btn btn-primary" onclick="confirmPayment()">Saya Sudah Bayar!</button>
+            </div>
+        </div>
+        
+        <div class="payment-status-section" id="paymentStatusSection">
+            <div class="container payment-status-content">
+                <i id="status-icon" class="status-icon fas"></i>
+                <h3 id="status-message"></h3>
+                <p id="status-detail"></p>
+                <button class="btn btn-primary" onclick="window.location.href = 'index.html'">Kembali ke Beranda</button>
+                <button class="btn btn-secondary" id="view-eticket-btn" style="display:none;"></button> </div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EasyBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let bookingData = {}; // Global variable to store booking data
+        let countdownInterval;
+        let paymentTimeLeft = 60; // 1 minute timer
+        let selectedPaymentMethod = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const bookingDataString = params.get('bookingData');
+            const searchHistoryString = params.get('searchHistory');
+
+            if (bookingDataString && searchHistoryString) {
+                bookingData = JSON.parse(bookingDataString);
+                searchHistory = JSON.parse(searchHistoryString); // Load search history
+                populatePaymentPage();
+            } else {
+                showNotification("Data pemesanan tidak ditemukan. Kembali ke detail pemesanan.", "error");
+                setTimeout(() => window.location.href = 'booking_confirmation.html', 2000);
+            }
+
+            // Add event listener for radio button selections to highlight and store selected method
+            document.querySelectorAll('#payment-options-form input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (event) => {
+                    document.querySelectorAll('.payment-option').forEach(option => option.classList.remove('selected'));
+                    if (event.target.checked) {
+                        event.target.closest('.payment-option').classList.add('selected');
+                        selectedPaymentMethod = event.target.labels[0].textContent || event.target.value; // Store method name
+                    }
+                });
+            });
+            startPaymentTimer(); // Start timer when payment page is shown
+        });
+
+        function populatePaymentPage() {
+            document.getElementById('payment-summary-trip-title').textContent = bookingData.summaryTripTitle;
+            document.getElementById('payment-summary-trip-details').innerHTML = bookingData.summaryTripDetailsHtml;
+            document.getElementById('payment-price-breakdown').innerHTML = bookingData.priceBreakdownHtml;
+            document.getElementById('payment-final-total-price').textContent = bookingData.finalTotalPrice;
+        }
+
+        function confirmPayment() {
+            const selectedRadio = document.querySelector('#payment-options-form input[name="payment_method"]:checked');
+            if (!selectedRadio) {
+                showNotification("Mohon pilih metode pembayaran yang sudah Anda gunakan.", "error");
+                return;
+            }
+            processPayment(selectedRadio.labels[0].textContent || selectedRadio.value, true); // Force success = true
+        }
+
+        function startPaymentTimer() {
+            paymentTimeLeft = 60; // Reset timer to 60 seconds
+            const timerDisplay = document.getElementById('payment-timer');
+            
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+
+            countdownInterval = setInterval(() => {
+                paymentTimeLeft--;
+                const minutes = Math.floor(paymentTimeLeft / 60).toString().padStart(2, '0');
+                const seconds = (paymentTimeLeft % 60).toString().padStart(2, '0');
+                timerDisplay.textContent = `${minutes}:${seconds}`;
+
+                if (paymentTimeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    processPayment(null, false, true); // Force failure due to timeout
+                }
+            }, 1000);
+        }
+
+        function stopPaymentTimer() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+
+        function processPayment(chosenMethod = null, forceSuccess = null, isTimeout = false) {
+            stopPaymentTimer(); // Stop the timer immediately
+            showLoading(); // Show loading spinner
+
+            // Hide payment method form and buttons
+            document.getElementById('paymentMethodContent').style.display = 'none';
+            document.getElementById('paymentMethodButtons').style.display = 'none';
+
+            setTimeout(() => {
+                hideLoading();
+                const paymentStatusSection = document.getElementById('paymentStatusSection');
+                const statusIcon = document.getElementById('status-icon');
+                const statusMessage = document.getElementById('status-message');
+                const statusDetail = document.getElementById('status-detail');
+                const viewEticketBtn = document.getElementById('view-eticket-btn'); 
+
+                let isSuccess;
+                if (forceSuccess !== null) { // If explicitly told to succeed/fail
+                    isSuccess = forceSuccess;
+                } else if (isTimeout) { // If timer ran out
+                    isSuccess = false;
+                } else { // Fallback, though these scenarios are now covered by forceSuccess/isTimeout
+                    isSuccess = Math.random() > 0.3; // 70% chance of success (not used in this specific logic flow now)
+                }
+
+                if (isSuccess) {
+                    statusIcon.className = 'status-icon fas fa-check-circle success';
+                    statusMessage.textContent = 'Pembayaran Berhasil!';
+                    statusDetail.textContent = `Transaksi Anda menggunakan ${chosenMethod || 'metode yang dipilih'} telah berhasil diproses. E-ticket Anda siap.`;
+                    viewEticketBtn.style.display = 'inline-block';
+                    viewEticketBtn.textContent = 'Lihat E-ticket';
+                    viewEticketBtn.onclick = () => redirectToEticketPage(bookingData, searchHistory); // Pass data to e-ticket page
+                    showNotification("Pembayaran berhasil!", "success");
+                } else {
+                    statusIcon.className = 'status-icon fas fa-times-circle failed';
+                    statusMessage.textContent = isTimeout ? 'Pembayaran Gagal: Waktu Habis!' : 'Pembayaran Gagal!';
+                    statusDetail.textContent = `Mohon maaf, transaksi Anda menggunakan ${chosenMethod || 'metode yang dipilih'} gagal diproses. Silakan coba metode pembayaran lain atau hubungi dukungan.`;
+                    viewEticketBtn.style.display = 'none'; // No e-ticket for failed payment
+                    showNotification("Pembayaran gagal.", "error");
+                }
+                
+                paymentStatusSection.style.display = 'block'; // Show the status section
+            }, 1500); // Simulate 1.5 seconds payment processing
+        }
+    </script>
+</body>
+</html>

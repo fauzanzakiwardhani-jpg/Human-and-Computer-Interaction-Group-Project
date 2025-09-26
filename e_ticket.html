@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyBook - E-ticket Anda</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* CSS Tambahan untuk Halaman E-ticket */
+        body {
+            background-color: #f0f4f7; /* Background yang nyaman */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+        .e-ticket-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+        .e-ticket-container h3 {
+            color: #2a5298;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        .e-ticket-details {
+            text-align: left;
+            margin-bottom: 2rem;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+        }
+        .e-ticket-details p {
+            margin-bottom: 0.8rem;
+            font-size: 1em;
+            color: #444;
+        }
+        .e-ticket-details strong {
+            color: #222;
+            margin-right: 5px;
+            display: inline-block;
+            min-width: 100px;
+        }
+        .e-ticket-barcode {
+            margin: 1.5rem auto 1rem;
+        }
+        .e-ticket-barcode img {
+            max-width: 250px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .e-ticket-action-buttons {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .e-ticket-action-buttons .btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-secondary {
+            background: #2a5298;
+            color: white;
+            border: 1px solid #2a5298;
+        }
+        .btn-secondary:hover {
+            background: #1e3c72;
+            border-color: #1e3c72;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .e-ticket-container {
+                padding: 1.5rem;
+            }
+            .e-ticket-container h3 {
+                font-size: 1.5rem;
+            }
+            .e-ticket-details strong {
+                min-width: 80px;
+            }
+            .e-ticket-action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .e-ticket-action-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="e-ticket-container">
+        <h3>E-ticket Anda</h3>
+        <div class="e-ticket-details">
+            <p><strong>Booking ID:</strong> <span id="eticket-booking-id"></span></p>
+            <p><strong>Nama Pemesan:</strong> <span id="eticket-contact-name"></span></p>
+            <p><strong>Email:</strong> <span id="eticket-contact-email"></span></p>
+            <hr style="margin: 15px 0; border-color: #eee;">
+            <p><strong>Operator:</strong> <span id="eticket-operator"></span></p>
+            <div id="eticket-route"></div> <p><strong>Tanggal:</strong> <span id="eticket-date"></span></p>
+            <p><strong>Waktu:</strong> <span id="eticket-time"></span></p>
+            <p><strong>Penumpang:</strong> <span id="eticket-passengers"></span></p>
+            <hr style="margin: 15px 0; border-color: #eee;">
+            <p><strong>Total Harga:</strong> <span id="eticket-total-price" style="font-weight: bold; color: #4CAF50;"></span></p>
+        </div>
+        <div class="e-ticket-barcode">
+            <img src="https://barcode.tec-it.com/barcode.ashx?data=DUMMY_BARCODE_DATA&code=Code128&dpi=100&dataseparator=" alt="Barcode Tiket Elektronik">
+            <p style="font-size: 0.8em; color: #888; margin-top: 5px;">Scan barcode ini saat check-in</p>
+        </div>
+        <div class="e-ticket-action-buttons">
+            <a href="#" class="btn btn-primary" onclick="alert('Fitur unduh PDF akan segera tersedia!'); return false;">Unduh PDF</a>
+            <a href="#" class="btn btn-secondary" onclick="alert('Fitur kirim ke email akan segera tersedia!'); return false;">Kirim ke Email</a>
+            <a href="index.html" class="btn btn-secondary">Kembali ke Beranda</a>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk mengambil parameter dari URL
+        function getQueryParams() {
+            const params = {};
+            window.location.search.substring(1).split('&').forEach(param => {
+                const parts = param.split('=');
+                params[decodeURIComponent(parts[0])] = decodeURIComponent(parts[1] || '');
+            });
+            return params;
+        }
+
+        // Fungsi untuk menampilkan data e-ticket
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = getQueryParams();
+
+            document.getElementById('eticket-booking-id').textContent = data.bookingId || 'N/A';
+            document.getElementById('eticket-contact-name').textContent = data.contactName || 'N/A';
+            document.getElementById('eticket-contact-email').textContent = data.contactEmail || 'N/A';
+            document.getElementById('eticket-operator').textContent = data.operator || 'N/A';
+            
+            const eticketRouteDiv = document.getElementById('eticket-route');
+            if (data.tripType === 'hotel') {
+                eticketRouteDiv.innerHTML = `
+                    <p><strong>Destinasi:</strong> ${data.destination || 'N/A'}</p>
+                    <p><strong>Hotel:</strong> ${data.hotelName || 'N/A'}</p>
+                    <p><strong>Tipe Kamar:</strong> ${data.roomType || 'N/A'}</p>
+                `;
+            } else {
+                eticketRouteDiv.innerHTML = `<p><strong>Rute:</strong> ${data.route || 'N/A'}</p>`;
+            }
+            
+            document.getElementById('eticket-date').textContent = data.date || 'N/A';
+            document.getElementById('eticket-time').textContent = data.time || 'N/A';
+            document.getElementById('eticket-passengers').textContent = data.passengers || 'N/A';
+            document.getElementById('eticket-total-price').textContent = data.totalPrice || 'Rp 0';
+
+            // Update barcode data with booking ID
+            const barcodeImg = document.querySelector('.e-ticket-barcode img');
+            if (data.bookingId) {
+                barcodeImg.src = `https://barcode.tec-it.com/barcode.ashx?data=${data.bookingId}&code=Code128&dpi=100&dataseparator=`;
+            }
+        });
+    </script>
+</body>
+</html>

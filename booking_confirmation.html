@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyBook - Konfirmasi Pemesanan</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Specific styles for booking/payment pages */
+        .booking-confirmation-page {
+            background: #f8f9fa; /* Latar belakang abu-abu muda */
+            padding: 4rem 0; /* Padding atas bawah */
+            min-height: calc(100vh - 70px - 100px); /* Min height for content below header and above footer */
+        }
+        .booking-summary-card, .contact-details-card, .traveler-details-card, .extra-facilities-card, .price-details-card {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+        .card-header h3 {
+            margin: 0;
+            color: #2a5298;
+            font-size: 1.3rem;
+        }
+        .edit-btn {
+            background: #007bff;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-size: 0.8em;
+            text-decoration: none;
+        }
+        .booking-summary-details p, .contact-details-info p, .traveler-details-info p {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .booking-summary-details strong {
+            color: #333;
+        }
+        .price-details-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .price-details-summary span:first-child {
+            font-weight: 500;
+        }
+        .price-details-summary span:last-child {
+            font-weight: bold;
+            color: #333;
+        }
+        .total-price {
+            font-size: 1.5rem;
+            color: #4CAF50;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 1rem;
+            border-top: 1px dashed #eee;
+            padding-top: 1rem;
+        }
+        .payment-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .payment-option:hover {
+            border-color: #2a5298;
+            background-color: #eef3f9;
+        }
+        .payment-option input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .payment-option img {
+            height: 20px;
+            width: auto;
+            margin-left: 5px; /* Adjust as needed */
+        }
+        .price-details {
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .payment-button-section {
+            text-align: right;
+            margin-top: 2rem;
+        }
+        .payment-button-section .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+        .payment-button-section .btn-primary {
+            background: linear-gradient(135deg, #4b3e94 0%, #764ba2 100%);
+            color: white;
+        }
+        .payment-button-section .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        /* Traveler Details - dynamic inputs */
+        .traveler-input-group {
+            border: 1px solid #eee;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: #fcfcfc;
+        }
+        .traveler-input-group .form-row {
+            gap: 1.5rem; /* More space for traveler details */
+        }
+        .traveler-input-group .form-group {
+            margin-bottom: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane"></i> EasyBook
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html#home">Beranda</a></li>
+                    <li><a href="index.html#services">Layanan</a></li>
+                    <li><a href="index.html#features">Tentang</a></li>
+                    <li><a href="index.html#footer">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="#" class="btn btn-secondary" onclick="showLogin()">Masuk</a>
+                <a href="#" class="btn btn-primary" onclick="showRegister()">Daftar</a>
+                <button onclick="window.open('index.html#tutorialOverlay', '_blank')" class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Bantuan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="booking-confirmation-page" id="bookingConfirmationPage">
+        <div class="container">
+            <div class="section-title">
+                <h2>Detail Pemesanan Anda</h2>
+                <p>Isi detail kontak dan penumpang untuk melanjutkan.</p>
+            </div>
+            <div class="main-content-grid">
+                <div class="left-column">
+                    <div class="contact-details-card">
+                        <div class="card-header">
+                            <h3>Detail Kontak (Untuk E-ticket/Voucher)</h3>
+                            <a href="#" class="edit-btn">Edit</a>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" style="flex: 1 1 100%;">
+                                <label for="contact-full-name">Nama Lengkap</label>
+                                <input type="text" id="contact-full-name" placeholder="Tanpa gelar dan tanda baca" required>
+                            </div>
+                            <div class="form-group" style="flex: 1 1 48%;">
+                                <label for="contact-mobile">Nomor Ponsel</label>
+                                <input type="tel" id="contact-mobile" placeholder="+62 812345678" required>
+                            </div>
+                            <div class="form-group" style="flex: 1 1 48%;">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" placeholder="contoh@email.com" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="traveler-details-card">
+                        <div class="card-header">
+                            <h3>Detail Penumpang</h3>
+                        </div>
+                        <div id="traveler-forms-container">
+                            </div>
+                    </div>
+
+                    <div class="extra-facilities-card">
+                        <div class="card-header">
+                            <h3>Fasilitas Tambahan (Opsional)</h3>
+                        </div>
+                        <div>
+                            <label class="payment-option">
+                                <input type="checkbox" id="add-travel-insurance" value="12500">
+                                <img src="assets/icons/insurance.png" alt="Insurance Icon" style="margin-right: 10px;">
+                                <div style="flex-grow: 1;">
+                                    <strong>Asuransi Perjalanan</strong><br>
+                                    <small>Lindungi perjalanan Anda dari kecelakaan, kehilangan bagasi, pembatalan, dan lainnya.</small>
+                                </div>
+                                <span class="price-details">Rp 12.500 /pax</span>
+                            </label>
+                            <label class="payment-option" style="margin-top: 10px;">
+                                <input type="checkbox" id="add-refund-guarantee" value="8600">
+                                <img src="assets/icons/refund.png" alt="Refund Icon" style="margin-right: 10px;">
+                                <div style="flex-grow: 1;">
+                                    <strong>100% Refund Guarantee</strong><br>
+                                    <small>Dapatkan pengembalian dana penuh untuk pembatalan tiket karena alasan apa pun.</small>
+                                </div>
+                                <span class="price-details">Rp 8.600 /pax</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="booking-summary-card">
+                        <div class="card-header">
+                            <h3 id="summary-trip-title">Ringkasan Perjalanan</h3>
+                        </div>
+                        <div id="summary-trip-details">
+                            </div>
+                        <div class="price-details-card">
+                            <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+                                <h3>Rincian Harga</h3>
+                            </div>
+                            <div id="price-breakdown">
+                                </div>
+                            <div class="total-price">
+                                Total: <span id="final-total-price">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="payment-button-section">
+                <button class="btn btn-primary" onclick="continueToPayment()">Lanjutkan ke Pembayaran</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EasyBook. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const tripDataString = params.get('selectedTrip');
+            const searchHistoryString = params.get('searchHistory');
+
+            if (tripDataString && searchHistoryString) {
+                selectedTrip = JSON.parse(tripDataString);
+                searchHistory = JSON.parse(searchHistoryString); // Load search history
+                renderBookingConfirmation();
+            } else {
+                showNotification("Data perjalanan tidak ditemukan. Kembali ke beranda.", "error");
+                setTimeout(() => window.location.href = 'index.html', 2000);
+            }
+        });
+
+        // Function to go to payment method page
+        function continueToPayment() {
+            // Basic form validation for Contact Details
+            const contactName = document.getElementById('contact-full-name').value;
+            const contactMobile = document.getElementById('contact-mobile').value;
+            const contactEmail = document.getElementById('contact-email').value;
+
+            if (!contactName || !contactMobile || !contactEmail) {
+                showNotification("Mohon lengkapi Detail Kontak.", "error");
+                return;
+            }
+            if (!contactEmail.includes('@') || !contactEmail.includes('.')) {
+                showNotification("Format email tidak valid.", "error");
+                return;
+            }
+
+            // Basic form validation for Traveler Details
+            const passengerCount = parseInt(selectedTrip.passengers.split(' ')[0]) || 1;
+            const actualTravelerCount = (selectedTrip.type === 'hotel') ? parseInt(selectedTrip.passengers.split(',')[1].trim().split(' ')[0]) : passengerCount;
+
+            for (let i = 1; i <= actualTravelerCount; i++) {
+                const travelerName = document.getElementById(`traveler-${i}-full-name`).value;
+                const travelerIdNumber = document.getElementById(`traveler-${i}-id-number`).value;
+                if (!travelerName || !travelerIdNumber) {
+                    showNotification(`Mohon lengkapi Detail Penumpang ${i}.`, "error");
+                    return;
+                }
+            }
+
+            // Collect all data to pass to the next page
+            const bookingData = {
+                selectedTrip: selectedTrip,
+                contactDetails: {
+                    fullName: contactName,
+                    mobile: contactMobile,
+                    email: contactEmail
+                },
+                travelerDetails: [],
+                extraFacilities: {
+                    travelInsurance: document.getElementById('add-travel-insurance').checked,
+                    refundGuarantee: document.getElementById('add-refund-guarantee').checked
+                },
+                finalTotalPrice: document.getElementById('final-total-price').textContent,
+                priceBreakdownHtml: document.getElementById('price-breakdown').innerHTML,
+                summaryTripDetailsHtml: document.getElementById('summary-trip-details').innerHTML,
+                summaryTripTitle: document.getElementById('summary-trip-title').textContent
+            };
+
+            for (let i = 1; i <= actualTravelerCount; i++) {
+                bookingData.travelerDetails.push({
+                    title: document.getElementById(`traveler-${i}-title`).value,
+                    fullName: document.getElementById(`traveler-${i}-full-name`).value,
+                    idType: document.getElementById(`traveler-${i}-id-type`).value,
+                    idNumber: document.getElementById(`traveler-${i}-id-number`).value
+                });
+            }
+
+            const params = new URLSearchParams({
+                bookingData: JSON.stringify(bookingData),
+                searchHistory: JSON.stringify(searchHistory) // Pass search history
+            }).toString();
+
+            window.location.href = `payment_method.html?${params}`;
+        }
+    </script>
+</body>
+</html>

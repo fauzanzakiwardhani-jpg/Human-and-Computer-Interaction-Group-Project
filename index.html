@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyBook - Platform Booking Travel Terlengkap</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-plane"></i> EasyBook
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#features">Tentang</a></li>
+                    <li><a href="#footer">Kontak</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="#" class="btn btn-secondary" onclick="showLogin()">Masuk</a>
+                <a href="#" class="btn btn-primary" onclick="showRegister()">Daftar</a>
+                <button onclick="startTutorial()" class="btn btn-secondary">
+                    <i class="fas fa-question-circle"></i> Bantuan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Jelajahi Indonesia dengan Mudah</h1>
+            <p>Platform booking travel terlengkap untuk semua kebutuhan perjalanan Anda</p>
+            
+            <div class="booking-widget">
+                <div class="booking-tabs">
+                    <button class="tab active" onclick="switchTab('flight')">
+                        <i class="fas fa-plane"></i> Pesawat
+                    </button>
+                    <button class="tab" onclick="switchTab('hotel')">
+                        <i class="fas fa-bed"></i> Hotel
+                    </button>
+                    <button class="tab" onclick="switchTab('bus')">
+                        <i class="fas fa-bus"></i> Bus
+                    </button>
+                    <button class="tab" onclick="switchTab('train')">
+                        <i class="fas fa-train"></i> Kereta
+                    </button>
+                    <button class="tab" onclick="switchTab('ferry')">
+                        <i class="fas fa-ship"></i> Ferry
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="flight">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Dari</label>
+                            <input type="text" placeholder="Kota asal" id="flight-from">
+                            <div id="flight-from-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ke</label>
+                            <input type="text" placeholder="Kota tujuan" id="flight-to">
+                            <div id="flight-to-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Berangkat</label>
+                            <input type="date" id="flight-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Penumpang</label>
+                            <select id="flight-passengers">
+                                <option>1 Dewasa</option>
+                                <option>2 Dewasa</option>
+                                <option>3 Dewasa</option>
+                                <option>4+ Dewasa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="search-btn" onclick="searchFlights()">
+                        <i class="fas fa-search"></i> Cari Penerbangan
+                    </button>
+                </div>
+
+                <div class="tab-content" id="hotel">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Destinasi</label>
+                            <input type="text" placeholder="Kota atau nama hotel" id="hotel-destination">
+                            <div id="hotel-destination-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" id="hotel-checkin">
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" id="hotel-checkout">
+                        </div>
+                        <div class="form-group">
+                            <label>Tamu</label>
+                            <select id="hotel-guests">
+                                <option>1 Kamar, 2 Tamu</option>
+                                <option>1 Kamar, 3 Tamu</option>
+                                <option>2 Kamar, 4 Tamu</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="search-btn" onclick="searchHotels()">
+                        <i class="fas fa-search"></i> Cari Hotel
+                    </button>
+                </div>
+
+                <div class="tab-content" id="bus">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Dari</label>
+                            <input type="text" placeholder="Kota asal" id="bus-from">
+                            <div id="bus-from-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ke</label>
+                            <input type="text" placeholder="Kota tujuan" id="bus-to">
+                            <div id="bus-to-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Berangkat</label>
+                            <input type="date" id="bus-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Penumpang</label>
+                            <select id="bus-passengers">
+                                <option>1 Penumpang</option>
+                                <option>2 Penumpang</option>
+                                <option>3 Penumpang</option>
+                                <option>4+ Penumpang</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="search-btn" onclick="searchBuses()">
+                        <i class="fas fa-search"></i> Cari Bus
+                    </button>
+                </div>
+
+                <div class="tab-content" id="train">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stasiun Asal</label>
+                            <input type="text" placeholder="Stasiun keberangkatan" id="train-from">
+                            <div id="train-from-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Stasiun Tujuan</label>
+                            <input type="text" placeholder="Stasiun tujuan" id="train-to">
+                            <div id="train-to-suggestions" class="autocomplete-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Berangkat</label>
+                            <input type="date" id="train-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Penumpang</label>
+                            <select id="train-passengers">
+                                <option>1 Dewasa</option>
+                                <option>2 Dewasa</option>
+                                <option>3 Dewasa</option>
+                                <option>4+ Dewasa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="search-btn" onclick="searchTrains()">
+                        <i class="fas fa-search"></i> Cari Kereta
+                    </button>
+                </div>
+
+                <div class="tab-content" id="ferry">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Pelabuhan Asal</label>
+                            <select id="ferry-from">
+                                <option value="">Pilih Asal</option>
+                                <option value="merak">Merak</option>
+                                <option value="gilimanuk">Gilimanuk</option>
+                                <option value="bakauheni">Bakauheni</option>
+                                <option value="ketapang">Ketapang</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pelabuhan Tujuan</label>
+                            <select id="ferry-to" disabled>
+                                <option value="">Pilih Tujuan</option>
+                            </select>
+                            <small id="ferry-to-message" style="color: grey; font-size: 0.8em; display: block; margin-top: 5px;">Pilih pelabuhan asal terlebih dahulu</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Berangkat</label>
+                            <input type="date" id="ferry-date">
+                        </div>
+                        <div class="form-group">
+                            <label>Penumpang</label>
+                            <select id="ferry-passengers">
+                                <option>1 Penumpang</option>
+                                <option>2 Penumpang</option>
+                                <option>3 Penumpang</option>
+                                <option>4+ Penumpang</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ferry-guide-link">
+                        <a href="ferry_guide_modal.html" target="_blank"><i class="fas fa-info-circle"></i> Panduan Pemesanan & Prosedur Ferry</a>
+                    </div>
+                    <button class="search-btn" onclick="searchFerries()">
+                        <i class="fas fa-search"></i> Cari Ferry
+                    </button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Mencari penawaran terbaik untuk Anda...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Kami</h2>
+                <p>Solusi lengkap untuk semua kebutuhan perjalanan Anda</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" onclick="selectService('flight')">
+                    <div class="service-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>Tiket Pesawat</h3>
+                    <p>Booking tiket pesawat domestik dan internasional dengan harga terbaik</p>
+                </div>
+                <div class="service-card" onclick="selectService('hotel')">
+                    <div class="service-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h3>Hotel & Akomodasi</h3>
+                    <p>Pilihan hotel terlengkap dari budget hingga luxury di seluruh Indonesia</p>
+                </div>
+                <div class="service-card" onclick="selectService('bus')">
+                    <div class="service-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3>Tiket Bus</h3>
+                    <p>Perjalanan darat yang nyaman dengan berbagai pilihan operator bus</p>
+                </div>
+                <div class="service-card" onclick="selectService('train')">
+                    <div class="service-icon">
+                        <i class="fas fa-train"></i>
+                    </div>
+                    <h3>Tiket Kereta</h3>
+                    <p>Booking tiket kereta api untuk perjalanan yang cepat dan efisien</p>
+                </div>
+                <div class="service-card" onclick="selectService('ferry')">
+                    <div class="service-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <h3>Tiket Ferry</h3>
+                    <p>Jelajahi kepulauan Indonesia dengan layanan ferry terpercaya</p>
+                </div>
+                <div class="service-card" onclick="selectService('package')">
+                    <div class="service-icon">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <h3>Paket Wisata</h3>
+                    <p>Paket tour lengkap dengan guide profesional dan destinasi menarik</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih EasyBook?</h2>
+                <p>Solusi lengkap untuk semua kebutuhan perjalanan Anda</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-content">
+                    <h3>Mengapa Memilih EasyBook?</h3>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Harga terbaik dijamin</li>
+                        <li><i class="fas fa-check"></i> Booking mudah dalam 3 langkah</li>
+                        <li><i class="fas fa-check"></i> Customer service 24/7</li>
+                        <li><i class="fas fa-check"></i> Pembayaran aman & terpercaya</li>
+                        <li><i class="fas fa-check"></i> Konfirmasi instan</li>
+                        <li><i class="fas fa-check"></i> Aplikasi mobile tersedia</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="assets/images/features-illustration.jpg" alt="EasyBook Features" style="width: 100%; border-radius: 15px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Apa Kata Pelanggan Kami</h2>
+                <p>Ribuan pelanggan telah mempercayai EasyBook untuk perjalanan mereka</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Booking tiket pesawat jadi sangat mudah dengan EasyBook. Harganya juga kompetitif!"</p>
+                    <div class="user">
+                        <img src="assets/images/user-sarah.jpg" alt="User">
+                        <div>
+                            <strong>Sarah Wijaya</strong>
+                            <div>Jakarta</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Customer service yang responsif dan membantu. Sangat recommended!"</p>
+                    <div class="user">
+                        <img src="assets/images/user-budi.jpg" alt="User">
+                        <div>
+                            <strong>Budi Santoso</strong>
+                            <div>Surabaya</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Aplikasinya user-friendly dan proses pembayaran sangat aman."</p>
+                    <div class="user">
+                        <img src="assets/images/user-maya.jpg" alt="User">
+                        <div>
+                            <strong>Maya Sari</strong>
+                            <div>Bandung</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EasyBook</h3>
+                    <p>Platform booking travel terlengkap di Indonesia. Wujudkan perjalanan impian Anda bersama kami.</p>
+                    <div style="margin-top: 1rem;">
+                        <i class="fab fa-facebook" style="margin-right: 1rem; font-size: 1.5rem;"></i>
+                        <i class="fab fa-instagram" style="margin-right: 1rem; font-size: 1.5rem;"></i>
+                        <i class="fab fa-twitter" style="margin-right: 1rem; font-size: 1.5rem;"></i>
+                        <i class="fab fa-youtube" style="font-size: 1.5rem;"></i>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#" onclick="selectService('flight')">Tiket Pesawat</a></li>
+                        <li><a href="#" onclick="selectService('hotel')">Hotel</a></li>
+                        <li><a href="#" onclick="selectService('bus')">Tiket Bus</a></li>
+                        <li><a href="#" onclick="selectService('train')">Tiket Kereta</a></li>
+                        <li><a href="#" onclick="selectService('ferry')">Tiket Ferry</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Bantuan</h3>
+                    <ul>
+                        <li><a href="#" onclick="startTutorial()">Panduan Booking</a></li>
+                        <li><a href="#" onclick="showContact()">Hubungi Kami</a></li>
+                        <li><a href="#" onclick="showFAQ()">FAQ</a></li>
+                        <li><a href="#" onclick="showTerms()">Syarat & Ketentuan</a></li>
+                        <li><a href="#" onclick="showPrivacy()">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@easybook.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EasyBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="tutorial-overlay" id="tutorialOverlay">
+        <div class="tutorial-content">
+            <div class="tutorial-step active" id="step1">
+                <h3>Selamat Datang di EasyBook!</h3>
+                <p>Mari kami tunjukkan cara mudah booking perjalanan Anda dalam 3 langkah sederhana.</p>
+                <img src="assets/images/about-us-illustration.jpg" alt="Welcome" style="width: 100%; margin: 1rem 0;">
+            </div>
+            <div class="tutorial-step" id="step2">
+                <h3>Langkah 1: Pilih Layanan</h3>
+                <p>Pilih jenis transportasi yang Anda butuhkan: Pesawat, Hotel, Bus, Kereta, atau Ferry.</p>
+                <img src="assets/images/service-select-icon.png" alt="Choose Service" style="width: 100%; margin: 1rem 0;">
+            </div>
+            <div class="tutorial-step" id="step3">
+                <h3>Langkah 2: Isi Detail Perjalanan</h3>
+                <p>Masukkan detail perjalanan Anda seperti asal, tujuan, tanggal, dan jumlah penumpang.</p>
+                <img src="assets/images/fill-details-icon.png" alt="Fill Details" style="width: 100%; margin: 1rem 0;">
+            </div>
+            <div class="tutorial-step" id="step4">
+                <h3>Langkah 3: Cari & Booking</h3>
+                <p>Klik tombol cari untuk melihat pilihan terbaik, lalu lakukan pembayaran untuk konfirmasi booking.</p>
+                <img src="assets/images/search-book-icon.png" alt="Search and Book" style="width: 100%; margin: 1rem 0;">
+            </div>
+            <div class="tutorial-nav">
+                <button class="btn btn-secondary" onclick="prevStep()" id="prevBtn" style="display: none;">Sebelumnya</button>
+                <button class="btn btn-primary" onclick="nextStep()" id="nextBtn">Selanjutnya</button>
+                <button class="btn btn-primary" onclick="closeTutorial()" id="finishBtn" style="display: none;">Mulai Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
